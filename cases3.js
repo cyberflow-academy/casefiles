@@ -513,7 +513,7 @@ GAME.case10 = {
 };
 GAME.case10.site = (() => {
   const statusBody = ["{", '  "ok": true,', '  "uptime": "00:41:12",', '  "version": "1.0.0",', '  "env": {', '    "NODE_ENV": "production",', ...['    "PAYNEST_SECRET": "sk_live_THIS_IS_A_GAME_9f2a",', '    "DB_URL": "postgres://loafly_app:CroissantsAt4am@db-internal-01.loafly.lan/loafly_prod",', '    "ADMIN_EMAIL": "mara@loafly.test"'].map((t) => ({ t, clue: "env" })), "  }", "}"];
-  const lfoot = `<div class="lf-foot">© 2026 Loafly · <a data-href="${W}/status">System status</a> · Payments by <a data-href="https://pay.loafly.test/">PayNest</a></div>`;
+  const lfoot = `<div class="lf-foot"><span>© 2026 Loafly · <a data-href="${W}/status">System status</a></span><span>Payments by <a data-href="https://pay.loafly.test/">PayNest</a></span></div>`;
   const page = GAME.LF.router({ routes: {
     "www.loafly.test/": (q, st, url) => ({ title: "Loafly",
       html: head() + `<div class="lf-hero"><h2>🎉 We're live (almost)!</h2><p>Doors open at 9pm. Fresh bread by 7am tomorrow.</p><a class="lf-btn" data-href="${W}/menu">See the menu</a></div>` + lfoot,

@@ -22,8 +22,8 @@ window.GAME = {
 GAME.LF = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const W = "https://www.loafly.test";
-  const head = (user) => `<div class="lf-nav"><a data-href="${W}/" class="lf-logo">🥖 Loafly</a><span><a data-href="${W}/menu">Menu</a>${user ? `<a data-href="${W}/account">👤 ${esc(user)}</a>` : `<a data-href="${W}/login">Log in</a>`}<a data-href="${W}/checkout">Basket</a></span></div>`;
-  const foot = `<div class="lf-foot">© 2026 Loafly · Payments by <a data-href="https://pay.loafly.test/">PayNest</a></div>`;
+  const head = (user) => `<div class="lf-ann">🎉 We open <b>this Friday</b> · first loaf is on us (okay, one catch: it's warm)</div><div class="lf-nav"><a data-href="${W}/" class="lf-logo"><i>🥖</i>Loafly</a><span class="lf-links"><a data-href="${W}/menu">Menu</a><a data-href="${W}/our-story">Our story</a></span><span class="lf-right">${user ? `<a data-href="${W}/account">👤 ${esc(user)}</a>` : `<a data-href="${W}/login">Log in</a>`}<a class="lf-bask" data-href="${W}/checkout">🧺 Basket</a></span></div>`;
+  const foot = `<div class="lf-foot"><span>© 2026 Loafly · Baked at 4am by people who should sleep more</span><span><a data-href="https://youtu.be/dQw4w9WgXcQ">🤫 Secret sourdough recipe</a> · Payments by <a data-href="https://pay.loafly.test/">PayNest</a></span></div>`;
   const src = (title, body) => ["<!doctype html>", "<html lang=\"en\">", "<head>", `  <title>${title}</title>`, "  <script src=\"/main.js\" defer></script>", "</head>", "<body>", ...body.map((l) => (typeof l === "string" ? "  " + l : { ...l, t: "  " + l.t })), "</body>", "</html>"];
   const doc = (url, extra = {}) => ({ m: "GET", url, st: 200, type: "document", res: ["content-type: text/html; charset=utf-8"], ...extra });
   const items = { 1: ["🥖", "Classic Baguette", 3.5], 2: ["🥐", "Butter Croissant", 2.8], 3: ["🍞", "Seeded Rye Loaf", 6.2] };
@@ -89,7 +89,7 @@ GAME.case1 = {
     favicon: { label: "favicon.ico returns 404", icon: "🫥", real: false, why: "A missing icon is untidy, not a security bug." }
   },
   chat: {
-    start: "Start like a pro: open the site, then check the page source and the Network tab on the right. 📌 Pin anything that smells.",
+    start: "Start like a pro: open the site, then check the page source and the Network tab in DevTools below. 📌 Pin anything that smells off.",
     robots: "robots.txt isn't a lock, it's a signpost. Where does it point? 👀",
     staging: "Oh no. They left their launch notes public. Read every line, there's a lead in there.",
     trace: "That's a full stack trace on a live site. File paths, versions, the database host. Pin it. 💥",
